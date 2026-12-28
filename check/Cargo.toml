@@ -1,0 +1,12 @@
+[package]
+name = "cdsa"
+version = "0.0.0"
+edition = "2024"
+description = "The check of this repository: cds over its own files"
+publish = false
+
+[lib]
+path = "check.rs"
+
+[dev-dependencies]
+cds = { path = "../../cln-cds" }

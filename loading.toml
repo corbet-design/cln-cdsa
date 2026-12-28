@@ -1,0 +1,212 @@
+# Which design pieces each generator loads: one row per generator letter.
+#
+# LOADING.md is rendered from this file: `cds loading --cdsa .`; the door
+# (`cds door`) reads this file. Edit here, never LOADING.md.
+
+contract = 1
+always = ["cdsb"]
+
+intro = """
+The way in for an agent. For every generator: the design pieces it loads before it makes anything. Every bit of generated media should be covered by at least one design with context and an example.
+
+The pairing is not one to one: one design category can serve several generators, and one generator can draw from several design categories. Every category that generators draw from describes its entries with fields (`entry.toml`, defined by `form.toml`), words (`words.md`) and examples (`examples/`). Load all three ways. A generator asks for them through the door of the root `cds` (`cds door`), which also gives any style an order names, and any entry named in the order.
+
+Design is consistent, recognisable identity rather than punitive quality gating: `cds` captures a coherent voice and visual signature across outputs rather than blocking work with score thresholds.
+
+Every generator always uses all the designs that can affect it: every generator that puts out words loads `cdst` (tone), and every generator whose output is seen loads `cdsl` (looks), alongside its medium-specific pieces.
+
+Always loaded, for every generator: `cdsb` (brand). Every `ref` target followed by a loaded piece (such as `ui.motion` or `look.brand`) is also resolved by `cds door` automatically. `cdsa` (this piece) holds this declaration. `cdsq` (quality control) is not a gate before anything goes out: it checks lightly whether a work kept the description, and holds checks (`checks/<category>.toml`) and production findings (`findings/`), not category entries.
+"""
+
+outro = """
+## Not loaded by generators
+
+- Event-bus and yard slots make no content and load nothing.
+- Experiments (`cdse`) are never loaded by default: nothing may depend on them, and a generator uses a trial only when an order explicitly names it.
+- Design and generator letters do not mirror 1:1 (`a`, `b`, `e`, `f`, `l`, `n`, `p`, `q`, `r`, `t`, `v`, `x` differ between design categories and generator kinds): audio, blog, and film have no single design category of their own, and longform draws on motion, sound, outlines, looks, and tone.
+- Virtual actors are `cdsf` faces, sound is `cdsz` zound, and `cdsv` is voices, not virtual actors. A speaking voice is a building block a generator uses, never standalone generator output, and real people's voices are not imitated without explicit rights clearance.
+"""
+
+[[rows]]
+letter = "a"
+meaning = "audio: finished audio works"
+kinds = ["audio"]
+pieces = ["cdsv", "cdsz", "cdss", "cdso", "cdst"]
+source = "proposal"
+
+[[rows]]
+letter = "b"
+meaning = "blog: editorial content native to the web"
+kinds = ["blog"]
+pieces = ["cdsp", "cdsu", "cdsm", "cdsi", "cdsg", "cdso", "cdst", "cdsl"]
+source = "proposal"
+
+[[rows]]
+letter = "c"
+meaning = "cad: exact models made to be built"
+kinds = ["cad"]
+pieces = ["cdsc", "cdsg", "cdsl"]
+source = "proposal"
+
+[[rows]]
+letter = "d"
+meaning = "decks: presentations and typed documents"
+kinds = ["deck"]
+pieces = ["cdsd", "cdsp", "cdsg", "cdsi", "cdso", "cdst", "cdsl"]
+source = "proposal"
+
+[[rows]]
+letter = "e"
+meaning = "events: machine-readable signals"
+kinds = []
+pieces = []
+source = "proposal"
+note = "Makes no content"
+
+[[rows]]
+letter = "f"
+meaning = "film: short moving sequences"
+kinds = ["film"]
+pieces = ["cdsf", "cdsv", "cdsm", "cdsi", "cdss", "cdso", "cdsz", "cdst", "cdsl"]
+source = "proposal"
+
+[[rows]]
+letter = "g"
+meaning = "graphics: exact graphics made by code"
+kinds = ["graphic"]
+pieces = ["cdsg", "cdsl", "cdst"]
+source = "proposal"
+
+[[rows]]
+letter = "h"
+meaning = "humour: memes and witty dialogue"
+kinds = ["humour"]
+pieces = ["cdsh", "cdsi", "cdsf", "cdst", "cdsl"]
+source = "proposal"
+
+[[rows]]
+letter = "i"
+meaning = "images: still pictures"
+kinds = ["image"]
+pieces = ["cdsi", "cdsf", "cdsl", "cdst"]
+source = "proposal"
+
+[[rows]]
+letter = "j"
+meaning = "journeys: user funnels and paths"
+kinds = ["journey"]
+pieces = ["cdsj", "cdsu", "cdsm", "cdsp", "cdsi", "cdst", "cdsl"]
+source = "proposal"
+
+[[rows]]
+letter = "k"
+meaning = "keynotes: performed presentations"
+kinds = ["keynote"]
+pieces = ["cdsk", "cdsd", "cdso", "cdsv", "cdsz", "cdsm", "cdss", "cdst", "cdsl"]
+source = "proposal"
+
+[[rows]]
+letter = "l"
+meaning = "longform: stitching short parts into long works"
+kinds = ["longform"]
+pieces = ["cdsm", "cdsz", "cdso", "cdsl", "cdst"]
+source = "proposal"
+
+[[rows]]
+letter = "m"
+meaning = "motion: animation and 3D motion"
+kinds = ["motion"]
+pieces = ["cdsm", "cdsf", "cdsg", "cdsi", "cdsl", "cdst"]
+source = "proposal"
+
+[[rows]]
+letter = "n"
+meaning = "notifications: messages to people and callers"
+kinds = ["notification"]
+pieces = ["cdst"]
+source = "proposal"
+
+[[rows]]
+letter = "o"
+meaning = "outlines: shared structural plans"
+kinds = ["outline"]
+pieces = ["cdso", "cdss", "cdst"]
+source = "proposal"
+
+[[rows]]
+letter = "p"
+meaning = "print: works formatted for print"
+kinds = ["print"]
+pieces = ["cdsp", "cdso", "cdsi", "cdsg", "cdst", "cdsl"]
+source = "proposal"
+
+[[rows]]
+letter = "q"
+meaning = "quality: improving existing material"
+kinds = ["quality"]
+pieces = ["cdsi", "cdsl"]
+source = "proposal"
+
+[[rows]]
+letter = "r"
+meaning = "reports: structured reports"
+kinds = ["report"]
+pieces = ["cdsp", "cdso", "cdsg", "cdst", "cdsl"]
+source = "proposal"
+
+[[rows]]
+letter = "s"
+meaning = "stories: narrative independent of medium"
+kinds = ["story"]
+pieces = ["cdss", "cdso", "cdst"]
+source = "proposal"
+
+[[rows]]
+letter = "t"
+meaning = "text: unstructured prose"
+kinds = ["text"]
+pieces = ["cdst"]
+source = "proposal"
+
+[[rows]]
+letter = "u"
+meaning = "demos: software shown in use"
+kinds = ["demo"]
+pieces = ["cdsu", "cdsj", "cdso", "cdsm", "cdsz", "cdsp", "cdst", "cdsl"]
+source = "proposal"
+
+[[rows]]
+letter = "v"
+meaning = "virtual: virtual worlds, VR, and AR"
+kinds = ["virtual"]
+pieces = ["cdsf", "cdsm", "cdsc", "cdsl", "cdst"]
+source = "proposal"
+
+[[rows]]
+letter = "w"
+meaning = "web: pages and sites as generated content"
+kinds = ["web"]
+pieces = ["cdsw", "cdsu", "cdsm", "cdsj", "cdsi", "cdsg", "cdst", "cdsl"]
+source = "proposal"
+
+[[rows]]
+letter = "x"
+meaning = "tables: structured tables and models"
+kinds = ["table"]
+pieces = ["cdsg", "cdst", "cdsl"]
+source = "proposal"
+
+[[rows]]
+letter = "y"
+meaning = "yard: documentation and reasoning"
+kinds = []
+pieces = []
+source = "proposal"
+note = "Not a generator"
+
+[[rows]]
+letter = "z"
+meaning = "zounds: sound effects and audio cues"
+kinds = ["sound"]
+pieces = ["cdsz"]
+source = "proposal"
