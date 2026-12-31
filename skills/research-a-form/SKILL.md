@@ -17,7 +17,7 @@ Find out how the people who do this for a living describe it. Search the web, lo
 4. Prompting guides: what the makers of models for this category tell people to state, and the best known independent guides. Prefer the newest.
 5. Existing schemes: published taxonomies, annotation and caption schemas, open formats, with their licence.
 
-Adopting is the normal case: the form follows an existing scheme where one fits, and an own field or word needs a reason. What is true for one model only belongs to that model's profile, not into the form.
+Adopting is the normal case: the form follows an existing scheme where one fits, and an own field or word needs a reason. What is true for one model only belongs to that model's profile in `cai`, not into the form.
 
 Where the sources agree, use their word. Where they disagree, take the word a person would understand, and name the other in `about`.
 
@@ -44,12 +44,12 @@ For `shape = "parts"`: `field` describes the whole, `part_field` one part. The o
 2. The five fields to start with.
 3. How to describe one well: what words do better than fields, what an example does better than both, how to choose a good example and what its note must say.
 4. What usually changes in a sublevel, and what is worth a shared entry.
-5. One small filled-in sample inside the guide, clearly marked as invented, named `sample`. Never create a folder under `entries/` or `shared/` by hand.
+5. One small filled-in sample inside the guide, clearly marked as invented, named `sample`. Never create a folder under `entries/` or `shared/` on your own: entry names and selections are made by the project owner.
 6. Where the form comes from: the sources, what was taken from each, and what was left out and why.
 
 ## 4. Prove it
 
-- `python3 -I .ci/layout_check.py` passes.
+- `cds check .` passes.
 - Describe three very different known works or people of the category with the form, on paper only. What could not be said is a missing field; what was never needed is a field too many. Put what you learned into the form, not the three descriptions.
 - Copy nothing out of a source beyond a term.
 

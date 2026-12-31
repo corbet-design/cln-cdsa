@@ -1,6 +1,6 @@
 ---
 name: look-up-design
-description: Look up a named entry or style in cds, apply its rules, run a trial and review for a new or changed description, or file a remark about a finished work in cdsq. Use when a person names a style or entry, wants a new or changed description, or comments on a finished work.
+description: Look up a named entry or style in cds, apply its rules, run a trial and review for a new or changed description, or file a remark about a finished work in cdsq. Use when a person names a style or entry ("use Ada", "make it like the harbour style"), wants a new or changed description, or comments on a finished work.
 ---
 
 # Look up design
@@ -12,19 +12,23 @@ A person says a name; you look up everything that name stands for. Never invent 
 Check what was asked:
 
 - **Entry or path** (`ada`, `ada/at-work/tired`, or with shared entries `ada/at-work + tired`): lives in one category repository (`cdsv`, `cdsi`, `cdsz`, ...), identified by the singular `category` name in `form.toml` (`voice`, `image`, `sound`, ...).
-- **Style** (`sample-warm`): lives in `cds/styles/<style>.toml`. Its `[entries]` table maps category names to entry expressions (`voice = "ada + tired"`).
+- **Style** (`<name>`): lives in `cds/styles/<style>.toml`. Its `[entries]` table maps category names to entry expressions (`voice = "ada + tired"`).
 - **Trial** (`trials/<category>/<name>` in `cdse`): never loaded by default; only when an order explicitly names it.
 - **Order with a generator**: pass `--kind <kind>`, `--pieces <dir>`, and optional `--style <style>`, repeatable `--entry <category>=<expr>`, and upper layers (`--client`, `--campaign`, `--document`) to `cds door`.
 
 Run (`<category>` is the singular category name, e.g. `voice`, `sound`, `look`):
 
 ```sh
-cds list [<category>] --pieces <dir>
-cds list --trials [<category>] --pieces <dir>
-cds show <category> "<path> + <shared>" --pieces <dir>   # add --json for data
+cds pull                                  # this machine's copy to today's state; nothing else updates it
+cds list [<category>]
+cds list --trials [<category>]
+cds show <category> "<path> + <shared>"   # add --json for data
+cds show <category> trial:<name>/<letter>  # a candidate of an experiment, not agreed yet
 cds door --kind <kind> [--style <style>] [--preset <preset>] [--entry <category>=<expr>]... \
-         --pieces <dir> [--client <dir>] [--campaign <dir or file>] [--document <file>]
+         [--client <dir>] [--campaign <dir or file>] [--document <file>]
 ```
+
+Each reads the copy; `--pieces <dir>` reads another folder instead, for example clones you are changing. Never change anything in the copy.
 
 `cds` follows `cds/docs/LAYOUT.md` and `cdsx/contract.md`. When reading from raw repositories without invoking `cds`, match `category = "<name>"` in each repo's `form.toml` (e.g. `sound` -> `cdsz`, `look` -> `cdsl`, `face` -> `cdsf`) and read `form.toml`, `entries/<path>/`, `shared/<name>/`, or `cdse/trials/<category>/` directly.
 
@@ -58,8 +62,8 @@ Nobody writes an entry into a category by hand (`cds/docs/CONCEPT.md`, `cds/docs
 - **Any new entry, sublevel, shared entry, or larger change** goes through `cdse` -> `cdsr`:
   1. **Search resting trials first**: run `cds list --trials [<category>] --pieces <dir>` (or read the first two lines of `cdse/trials/<category>/*/learned.md`). Reuse a fitting resting trial via `from = [{ entry = "<category>/<old-trial>/<letter>", takes = "<what>" }]` in `made.toml` before generating new candidates.
   2. **Open the trial in `cdse/trials/<category>/<name>/`**: write what the person said word for word and what it is for into `brief.md` (propose the folder name; lowercase, digits, hyphens; `examples` is reserved as a sublevel name). Never put model names, writer names, or request IDs in `brief.md` or `candidates/`.
-  3. **Write blind candidates**: models write `candidates/a/`, `candidates/b/`, ... in entry shape (`entry.toml` with `contract = 1` and `about`, plus `words.md`, `examples/`), following `form.toml`. Record `id`, `request`, `by`, and `from` in `made.toml`. Never show `made.toml` or model names before the person chooses.
-  4. **Check and commit before review**: validate `cdse` and every candidate (`cds check --pieces <dir>` and `python3 -I .ci/layout_check.py` in `cdse`), check every candidate against `<category_repo>/form.toml` and `cdsq/checks/description.toml` (valid form, no self-contradiction, starter fields filled, a real person it emulates is named in `about`, blindness), and commit the `cdse` trial so its `commit` hash is real. For categories that cannot be judged by reading alone (voice, sound, look, motion), render one matched first work per candidate under fair controls (`cdse/guide.md`).
+  3. **Write blind candidates**: models write `candidates/a/`, `candidates/b/`, ... in entry shape (`entry.toml` with `contract = 1` and `about`, plus `words.md`, `examples/`), following `form.toml`. Record `id`, `request` (from `cai`), `by`, and `from` in `made.toml`. Never show `made.toml` or model names before the person chooses.
+  4. **Check and commit before review**: validate `cdse` and every candidate (`cds check --pieces <dir>` and `python3 -I tools/layout_check.py` in `cdse`), check every candidate against `<category_repo>/form.toml` and `cdsq/checks/description.toml` (valid form, no self-contradiction, starter fields filled, a real person it emulates is named in `about`, blindness), and commit the `cdse` trial so its `commit` hash is real. For categories that cannot be judged by reading alone (voice, sound, look, motion), render one matched first work per candidate under fair controls (`cdse/guide.md`).
   5. **Review in `cdsr` (`cdsr/reviews/<category>/<entry path>/<date>-<name>.toml`)**: show only `a`, `b`, `c` (blind) and key differences (or matched renderings) so choosing takes seconds — never dump `form.toml`. Write all required review keys (`contract = 1`, `category`, `entry`, `trial`, full `commit` hash of `cdse`, `chosen`, `decision` = `graduate | again | rest`, `by`, `about`, and `[[remark]]` with `candidate`, `field`, `note`; `chosen = ""` on `again`/`rest`, non-empty on `graduate`; at least one `[[remark]]` on `again`):
      - `graduate`: **copy** `cdse/trials/<trial>/candidates/<chosen>/` into `<category_repo>/entries/<entry>/` (or `shared/<name>/`) with `state = "agreed"` in one commit naming the **review**; **keep the whole trial** (`brief.md`, `candidates/`, `made.toml`, `learned.md`) in `cdse` and update `learned.md`'s first two lines (what is in it, and where it graduated with the category commit).
      - `again`: leave `<category_repo>` untouched; add a new candidate letter (e.g. `candidates/c/`, or a new trial) with `from = [{ entry = "<category>/<trial>/<letter>", takes = "<what>" }]` in `made.toml` — never overwrite an existing candidate folder — then re-check and commit in `cdse` before the next review.

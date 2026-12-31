@@ -14,7 +14,7 @@ mod tests {
 
     #[test]
     fn loading_md_is_what_loading_toml_renders() {
-        if let Err(refusal) = loading::check(&repository()) {
+        if let Err(refusal) = loading::check(&repository(), None) {
             panic!("{refusal}");
         }
     }

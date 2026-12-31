@@ -2,34 +2,38 @@
 #
 # LOADING.md is rendered from this file: `cds loading --cdsa .`; the door
 # (`cds door`) reads this file. Edit here, never LOADING.md.
+#
+# source = "owner": the project owner confirmed the match, for the pieces in `covers`; `words` says
+# only that it was agreed, the sentences are kept in the yard.
+# source = "proposal": the project owner has not decided it.
 
 contract = 1
 always = ["cdsb"]
 
 intro = """
-The way in for an agent. For every generator: the design pieces it loads before it makes anything. Every bit of generated media should be covered by at least one design with context and an example.
+The way in for an agent. For every generator in media (`cgs`): the design pieces it loads before it makes anything. Every bit of generated media should be covered by at least one design with context and an example.
 
-The pairing is not one to one: one design category can serve several generators, and one generator can draw from several design categories. Every category that generators draw from describes its entries with fields (`entry.toml`, defined by `form.toml`), words (`words.md`) and examples (`examples/`). Load all three ways. A generator asks for them through the door of the root `cds` (`cds door`), which also gives any style an order names, and any entry named in the order.
+The pairing is not one to one: one design category can serve several generators, and one generator can draw from several design categories. Every category that generators draw from describes its entries with fields (`entry.toml`, defined by `form.toml`), words (`words.md`) and examples (`examples/`). Load all three ways. A generator asks for them through the door of the root `cds` (`cds door`), which also gives the one style an order names, and any entry named in the order.
 
-Design is consistent, recognisable identity rather than punitive quality gating: `cds` captures a coherent voice and visual signature across outputs rather than blocking work with score thresholds.
+Design is branding: less about judging quality than about pushing one consistent style, so that creations are recognisable. `cds` does not block a work with score thresholds.
 
 Every generator always uses all the designs that can affect it: every generator that puts out words loads `cdst` (tone), and every generator whose output is seen loads `cdsl` (looks), alongside its medium-specific pieces.
 
-Always loaded, for every generator: `cdsb` (brand). Every `ref` target followed by a loaded piece (such as `ui.motion` or `look.brand`) is also resolved by `cds door` automatically. `cdsa` (this piece) holds this declaration. `cdsq` (quality control) is not a gate before anything goes out: it checks lightly whether a work kept the description, and holds checks (`checks/<category>.toml`) and production findings (`findings/`), not category entries.
+Always loaded, for every generator: `cdsb` (brand). Every `ref` target followed by a loaded piece (such as `ui.motion` or `look.brand`) is also resolved by `cds door` automatically. `cdsa` (this piece) holds this declaration. `cdsq` (quality control) is not a gate before anything goes out: it is a light check that our signature is there. No row loads it: it holds checks (`checks/<category>.toml`) and production findings (`findings/`), not category entries.
 """
 
 outro = """
 ## Not loaded by generators
 
-- Event-bus and yard slots make no content and load nothing.
+- `cgse` events makes no content and loads nothing; `cgsy` (yard) is not a generator.
 - Experiments (`cdse`) are never loaded by default: nothing may depend on them, and a generator uses a trial only when an order explicitly names it.
-- Design and generator letters do not mirror 1:1 (`a`, `b`, `e`, `f`, `l`, `n`, `p`, `q`, `r`, `t`, `v`, `x` differ between design categories and generator kinds): audio, blog, and film have no single design category of their own, and longform draws on motion, sound, outlines, looks, and tone.
-- Virtual actors are `cdsf` faces, sound is `cdsz` zound, and `cdsv` is voices, not virtual actors. A speaking voice is a building block a generator uses, never standalone generator output, and real people's voices are not imitated without explicit rights clearance.
+- The letters of design and media do not mirror (a, b, e, f, l, n, r, t, v, x mean different things in the two families; `p` pages/print and `q` quality control/quality are related but distinct): audio, blog and film have no design piece of their own; longform draws on motion and outlines. Both tables are the project owner's; this is noted, not changed.
+- Virtual actors are `cdsf` faces, sound is `cdsz` zound, and `cdsv` is voices, not virtual actors. A voice is a building block a generator uses, never something media makes. A design entry may emulate a real person only if there is no problem with that person's rights (`cds/docs/CONCEPT.md`, "Real people").
 """
 
 [[rows]]
 letter = "a"
-meaning = "audio: finished audio works"
+meaning = "audio: the finished works one listens to"
 kinds = ["audio"]
 pieces = ["cdsv", "cdsz", "cdss", "cdso", "cdst"]
 source = "proposal"
@@ -46,26 +50,32 @@ letter = "c"
 meaning = "cad: exact models made to be built"
 kinds = ["cad"]
 pieces = ["cdsc", "cdsg", "cdsl"]
-source = "proposal"
+source = "owner"
+covers = ["cdsc"]
+words = "agreed"
+at = "2026-12-16"
 
 [[rows]]
 letter = "d"
-meaning = "decks: presentations and typed documents"
+meaning = "decks: presentations and other typed text, with the editor"
 kinds = ["deck"]
 pieces = ["cdsd", "cdsp", "cdsg", "cdsi", "cdso", "cdst", "cdsl"]
-source = "proposal"
+source = "owner"
+covers = ["cdsd"]
+words = "agreed"
+at = "2026-12-16"
 
 [[rows]]
 letter = "e"
-meaning = "events: machine-readable signals"
+meaning = "events: how generations talk to each other and to other systems"
 kinds = []
 pieces = []
 source = "proposal"
-note = "Makes no content"
+note = "It makes no content"
 
 [[rows]]
 letter = "f"
-meaning = "film: short moving sequences"
+meaning = "film: the short pieces that get stitched"
 kinds = ["film"]
 pieces = ["cdsf", "cdsv", "cdsm", "cdsi", "cdss", "cdso", "cdsz", "cdst", "cdsl"]
 source = "proposal"
@@ -75,7 +85,10 @@ letter = "g"
 meaning = "graphics: exact graphics made by code"
 kinds = ["graphic"]
 pieces = ["cdsg", "cdsl", "cdst"]
-source = "proposal"
+source = "owner"
+covers = ["cdsg"]
+words = "agreed"
+at = "2026-12-16"
 
 [[rows]]
 letter = "h"
@@ -86,98 +99,110 @@ source = "proposal"
 
 [[rows]]
 letter = "i"
-meaning = "images: still pictures"
+meaning = "images: pictures"
 kinds = ["image"]
 pieces = ["cdsi", "cdsf", "cdsl", "cdst"]
-source = "proposal"
+source = "owner"
+covers = ["cdsi"]
+words = "agreed"
+at = "2026-12-16"
 
 [[rows]]
 letter = "j"
-meaning = "journeys: user funnels and paths"
+meaning = "journeys: primitive funnels only"
 kinds = ["journey"]
 pieces = ["cdsj", "cdsu", "cdsm", "cdsp", "cdsi", "cdst", "cdsl"]
 source = "proposal"
 
 [[rows]]
 letter = "k"
-meaning = "keynotes: performed presentations"
+meaning = "keynotes: the performed presentation"
 kinds = ["keynote"]
 pieces = ["cdsk", "cdsd", "cdso", "cdsv", "cdsz", "cdsm", "cdss", "cdst", "cdsl"]
-source = "proposal"
+source = "owner"
+covers = ["cdsk"]
+words = "agreed"
+at = "2026-12-16"
 
 [[rows]]
 letter = "l"
-meaning = "longform: stitching short parts into long works"
+meaning = "longform: the stitching of short parts into long works"
 kinds = ["longform"]
 pieces = ["cdsm", "cdsz", "cdso", "cdsl", "cdst"]
 source = "proposal"
 
 [[rows]]
 letter = "m"
-meaning = "motion: animation and 3D motion"
+meaning = "motion: animation, and some 3D modelling"
 kinds = ["motion"]
 pieces = ["cdsm", "cdsf", "cdsg", "cdsi", "cdsl", "cdst"]
 source = "proposal"
 
 [[rows]]
 letter = "n"
-meaning = "notifications: messages to people and callers"
+meaning = "notifications: to people and to the higher-up models"
 kinds = ["notification"]
 pieces = ["cdst"]
 source = "proposal"
 
 [[rows]]
 letter = "o"
-meaning = "outlines: shared structural plans"
+meaning = "outlines: one shared plan generator"
 kinds = ["outline"]
 pieces = ["cdso", "cdss", "cdst"]
-source = "proposal"
+source = "owner"
+covers = ["cdso"]
+words = "agreed"
+at = "2026-12-16"
 
 [[rows]]
 letter = "p"
-meaning = "print: works formatted for print"
+meaning = "print: works made for print, books and comics included"
 kinds = ["print"]
 pieces = ["cdsp", "cdso", "cdsi", "cdsg", "cdst", "cdsl"]
 source = "proposal"
 
 [[rows]]
 letter = "q"
-meaning = "quality: improving existing material"
+meaning = "quality: makes existing material better, upscaling included"
 kinds = ["quality"]
 pieces = ["cdsi", "cdsl"]
 source = "proposal"
 
 [[rows]]
 letter = "r"
-meaning = "reports: structured reports"
+meaning = "reports"
 kinds = ["report"]
 pieces = ["cdsp", "cdso", "cdsg", "cdst", "cdsl"]
 source = "proposal"
 
 [[rows]]
 letter = "s"
-meaning = "stories: narrative independent of medium"
+meaning = "stories: what is told; no medium"
 kinds = ["story"]
 pieces = ["cdss", "cdso", "cdst"]
-source = "proposal"
+source = "owner"
+covers = ["cdss"]
+words = "agreed"
+at = "2026-12-16"
 
 [[rows]]
 letter = "t"
-meaning = "text: unstructured prose"
+meaning = "text: unstructured, like Markdown"
 kinds = ["text"]
 pieces = ["cdst"]
 source = "proposal"
 
 [[rows]]
 letter = "u"
-meaning = "demos: software shown in use"
+meaning = "demos: software shown in use, in any form"
 kinds = ["demo"]
 pieces = ["cdsu", "cdsj", "cdso", "cdsm", "cdsz", "cdsp", "cdst", "cdsl"]
 source = "proposal"
 
 [[rows]]
 letter = "v"
-meaning = "virtual: virtual worlds, VR, and AR"
+meaning = "virtual: virtual worlds, VR, AR, holograms"
 kinds = ["virtual"]
 pieces = ["cdsf", "cdsm", "cdsc", "cdsl", "cdst"]
 source = "proposal"
@@ -187,18 +212,21 @@ letter = "w"
 meaning = "web: pages and sites as generated content"
 kinds = ["web"]
 pieces = ["cdsw", "cdsu", "cdsm", "cdsj", "cdsi", "cdsg", "cdst", "cdsl"]
-source = "proposal"
+source = "owner"
+covers = ["cdsw"]
+words = "agreed"
+at = "2026-12-11"
 
 [[rows]]
 letter = "x"
-meaning = "tables: structured tables and models"
+meaning = "excel: tables and financial models"
 kinds = ["table"]
 pieces = ["cdsg", "cdst", "cdsl"]
 source = "proposal"
 
 [[rows]]
 letter = "y"
-meaning = "yard: documentation and reasoning"
+meaning = "yard: how we roll"
 kinds = []
 pieces = []
 source = "proposal"
@@ -206,7 +234,7 @@ note = "Not a generator"
 
 [[rows]]
 letter = "z"
-meaning = "zounds: sound effects and audio cues"
+meaning = "zounds: sound effects and jingles"
 kinds = ["sound"]
 pieces = ["cdsz"]
 source = "proposal"

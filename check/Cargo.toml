@@ -9,4 +9,5 @@ publish = false
 path = "check.rs"
 
 [dev-dependencies]
-cds = { path = "../../cln-cds" }
+# The design family's root, its public copy, kept on this commit.
+cds = { git = "https://git.corbet.ch/corbet-design/cln-cds.git", rev = "2bc6ef40bb28d6affc163d359aaab9dab2d7de0f" }

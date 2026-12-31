@@ -1,0 +1,89 @@
+# What the works of one kind want where their medium holds others too. See LAYOUT.md of cds.
+contract = 1
+
+# Paper is read closer than a screen: 14 px is 10.5 pt, set a little tighter.
+[print.look]
+type-base = 14
+line-height = 1.4
+tracking-display = -0.01
+radius = 2
+
+# A sheet is looked up in, not read: 13 px is just under 10 pt.
+[table.look]
+type-base = 13
+line-height = 1.4
+# The lines between cells are there to be seen.
+border = "#64748b"
+
+# A blog has the head and the foot of a site.
+[blog.page]
+header-place = "full-width"
+header-content = ["document-title", "author", "date"]
+footer-place = "full-width"
+footer-content = ["copyright"]
+
+[blog.graphic]
+number-format = "as-written"
+
+# In a film a cue starts each move, so nothing is delayed on top of it.
+[motion.motion]
+move-duration = [200, 350]
+stagger = 0
+
+# An hour on a screen, mostly listened to: dark, calm, and read from the sofa.
+[longform.look]
+polarity = "dark"
+type-base = 18
+line-height = 1.4
+
+[longform.motion]
+move-duration = [240, 400]
+cut-rhythm = "steady"
+
+[longform.outline]
+unit = "seconds"
+
+[longform.sound]
+attack = "gentle"
+release = "clean-stop"
+
+# A thing on a table in a bright room, turned by whoever looks at it.
+[virtual.look]
+ground = "#ece9e2"
+surface = "#faf9f6"
+surface-alt = "#e2ded5"
+ink = "#1c1f24"
+ink-muted = "#4b525c"
+accent = "#0072b2"
+border = "#cbd5e1"
+palette = ["#0072b2", "#d55e00", "#007a5a", "#cc79a7"]
+info = "#0072b2"
+success = "#007a5a"
+warning = "#9a6700"
+danger = "#b42318"
+radius = 8
+elevation = "soft-shadow"
+
+[virtual.motion]
+move-duration = [220, 420]
+stillness = "measured"
+stagger = 40
+interruptibility = "retargeting"
+audio-sync = "hard-sync"
+camera-move = ["viewer-led", "orbit"]
+camera-pace = "slow"
+steadiness = "stabilised"
+
+[virtual.cad]
+silhouette = "rectilinear"
+edge-treatment = "chamfer"
+edge-size = 2
+structure = "solid"
+material = "wood"
+finish = ["oiled"]
+roughness = 0.72
+opacity = "opaque"
+assembly = "monolithic"
+fasteners = ["none"]
+clearance = 1
+marking-method = "none"
